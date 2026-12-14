@@ -110,16 +110,16 @@ footer {
     font-family: 'URW Chancery L', 'cursive';
 }
 footer h1 {
-    font-family: 'URW Chancery L', 'cursive';
+    font-family: 'Tangerine', cursive;
     font-size: 40px;
 }
 footer h1{
     color: white;
 }
-footer p{
+footer h4{
     font-family: 'URW Chancery L', 'cursive';
     font-size: 25px;
 }
- p {
+ h4 {
     color: white;
 }
