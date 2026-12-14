@@ -112,5 +112,12 @@ footer {
 footer h1 {
     font-family: 'URW Chancery L', 'cursive';
     font-size: 40px;
-      color: white;
+}
+footer h1{
+    color: white;
+}
+footer p{
+    font-family: 'URW Chancery L', 'cursive';
+    font-size: 25px;
+    color: white;
 }
