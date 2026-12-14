@@ -1,0 +1,29 @@
+@charset "utf-8";
+
+/*Heading with button that takes back to home page*/
+.hero {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 60px 20px;
+    background-color: #Feccd5;
+    color: white;
+
+}
+.hero-logo {
+    width: 300px;
+    margin-right: 40px;
+}
+.hero h1 {
+    font-size: 100px;
+    text-align: right;
+    font-family:  'Tangerine', cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.hero p{
+    text-align: right;
+    font-family: 'URW Chancery L', 'cursive';
+    font-size: 20px;
+}

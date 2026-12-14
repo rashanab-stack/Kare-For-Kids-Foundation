@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+
+.signup-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 6px solid black;
+  border-radius: 8px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+   background-image: url(dots.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;;
+}
+
+input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+}
+
+button {
+  background-color: #Feccd5;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+h2{
+    font-family:'URW Chancery L', 'cursive';
+    font-size: 60px;
+    color: black;
+}
+
+body{
+     background-image: url(Stripe.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;;
+}

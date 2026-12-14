@@ -1,0 +1,186 @@
+
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Donation Button</title>
+      <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+   <link href="hero.css" rel="stylesheet" />
+
+     <!-- HERO SECTION -->
+    <header class="hero">
+         <a href="about.html" class="image-button">
+        <img src="Kare For (1).png" alt="Foundation Logo" class="hero-logo">
+         </a>
+        <div class="content">
+        <h1>Kare For Kids Foundation</h1>
+        <p>Donate here to our non-profit that suppots kids in finacial need for specialized care!</p>
+        </div>
+    </header>
+    <style>
+ 
+
+        body {
+            font-family: Arial, sans-serif;
+           height: 100vh;
+           background-image: url(Stripe.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The Main Donate Button */
+        .donate-btn {
+            background-color: #fad473; 
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            margin-top: 30px;
+        }
+
+        .donate-btn:hover {
+            background-color: #e0c83e;
+        }
+
+        /* Modal Overlay (Hidden by Default) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Modal Box */
+        .modal-box {
+             background-image: url(dots.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+            padding: 30px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-box h2 {
+            margin-top: 0;
+            color: #333;
+            font-family: 'URW Chancery L', 'cursive';
+            font-size: 40px;
+        }
+
+        .amount-input {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background-color: #ffa6a6; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .close-btn {
+            margin-top: 10px;
+            background: none;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Step 1: The Main Button -->
+    <button class="donate-btn" id="initiateDonate">♥ Donate Now</button>
+
+    <!-- Step 2: The Fake Payment Portal (Modal) -->
+    <div class="modal-overlay" id="donationModal">
+        <div class="modal-box">
+            <h2>Support Our Cause</h2>
+            
+            <input type="number" id="donateAmount" class="amount-input" placeholder="$10.00" min="1">
+            
+            <button class="submit-btn" id="confirmDonate">Confirm Donation</button>
+            <br>
+            <button class="close-btn" id="closeModal">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Step 3: JavaScript Logic -->
+    <script>
+        const donateBtn = document.getElementById('initiateDonate');
+        const modal = document.getElementById('donationModal');
+        const closeModal = document.getElementById('closeModal');
+        const confirmDonate = document.getElementById('confirmDonate');
+        const donateAmount = document.getElementById('donateAmount');
+
+        // Open the fake payment modal
+        donateBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        // Close the modal if canceled
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            donateAmount.value = ''; // clear input
+        });
+
+        // Simulate processing the donation
+        confirmDonate.addEventListener('click', () => {
+            const amount = donateAmount.value;
+
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid mock amount!');
+                return;
+            }
+
+            // Change button state to simulate a network request loading spinner
+            confirmDonate.innerText = "Processing fake payment...";
+            confirmDonate.disabled = true;
+
+            setTimeout(() => {
+                // Simulate successful response
+                alert(`Thank you! Your simulated donation of $${amount} went through successfully. (No actual money was charged)`);
+                
+                // Reset UI
+                modal.style.display = 'none';
+                confirmDonate.innerText = "Confirm Fake Donation";
+                confirmDonate.disabled = false;
+                donateAmount.value = '';
+            }, 1500); // 1.5-second fake delay
+        });
+    </script>
+</body>
+</html>
